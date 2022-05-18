@@ -63,4 +63,4 @@ echo "db.getCollection('$COLLECTION').distinct('robot.current_node.data')"| mong
 
 # Notes
 
-One should really only ever use queries (`-q` in `topic_store`), or `distinct` or `find` in the `mongo` shell when there is in index available on the exact field queried. Otherwise, it took take hours for a query to succeed.
+One should really only ever use queries (`-q` in `topic_store`), or `distinct` or `find` in the `mongo` shell when there is in index available on the exact field queried. Otherwise, it took take hours for a query to succeed. See [Example-2021-FirstFleet-Document#existing-keys-on-collection-2021_riseholme_framos_cameras-as-of-1852022](Example-2021-FirstFleet-Document#existing-keys-on-collection-2021_riseholme_framos_cameras-as-of-1852022)
