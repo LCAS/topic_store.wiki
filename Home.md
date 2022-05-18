@@ -12,6 +12,8 @@ setup some environment variables first we use in the examples:
 
 # some environment variables, you need a valid user that has read permission on the database
 MONGOUSER=reader
+
+# not putting the actual secret here, for obvious reasons... ask for it, if you need it
 MONGOPASS=getyoursecretpasswordandputithere
 
 # selecting the database
