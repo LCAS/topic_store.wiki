@@ -36,8 +36,8 @@ rosrun topic_store convert.py -i "mongodb://$MONGOUSER:$MONGOPASS@files.lar.linc
     -o session_616800e44e5e826889b3f5dd.bag
 ```
 
+One can also add a _projection_ (`-p`), i.e., select which fields should be extracted, here only the laser data:
 ```bash
-One can also add a _projection_ (`-p`), i.e., select which fields should be extracted:
 rosrun topic_store convert.py -i "mongodb://$MONGOUSER:$MONGOPASS@files.lar.lincoln.ac.uk:8098/?authSource=$MONGODB&tls=true&tlsInsecure=true" \
     -c$COLLECTION -q '{"_ts_meta.session":"ObjectId(616800e44e5e826889b3f5dd)"}' \
     -p '{"robot.laser": 1}' \
