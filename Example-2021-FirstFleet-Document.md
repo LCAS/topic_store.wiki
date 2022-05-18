@@ -1,3 +1,18 @@
+# existing keys on collection `2021_riseholme_framos_cameras` (as of 18/5/2022)
+
+```json
+{
+  "_id": 1,
+  "_ts_meta.session": 1,
+  "_ts_meta.sys_time": 1,
+  "robot.current_node.data": 1
+}
+```
+
+# Document
+
+Here's one full document extracted from the collection `2021_riseholme_framos_cameras`:
+
 ```json
 {
   "_id": "ObjectId(\"609aa0314e5e824f5198411b\")",
