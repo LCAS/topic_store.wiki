@@ -38,6 +38,8 @@ rosrun topic_store convert.py -i "mongodb://$MONGOUSER:$MONGOPASS@files.lar.linc
     -o session_616800e44e5e826889b3f5dd.bag
 ```
 
+## use "projection" to only extract some data
+
 One can also add a _projection_ (`-p`), i.e., select which fields should be extracted, here only the laser data:
 ```bash
 rosrun topic_store convert.py -i "mongodb://$MONGOUSER:$MONGOPASS@files.lar.lincoln.ac.uk:8098/?authSource=$MONGODB&tls=true&tlsInsecure=true" \
@@ -45,6 +47,8 @@ rosrun topic_store convert.py -i "mongodb://$MONGOUSER:$MONGOPASS@files.lar.linc
     -p '{"robot.laser": 1}' \
     -o session_616800e44e5e826889b3f5dd.bag
 ```
+
+## query by date/time (epoch) range
 
 To extract data only from a specific date/time range, convert the start and end time into epochs first using something like https://www.epochconverter.com/. E.g. extracting all data from 1/8/2021 until 8/8/2021, would be
 
@@ -58,7 +62,7 @@ rosrun topic_store convert.py -i "mongodb://$MONGOUSER:$MONGOPASS@files.lar.linc
 ```
 
 
-## interact with the mongodb server using mongoshell (e.g. to get distinct values)
+# interact with the mongodb server using mongoshell (e.g. to get distinct values)
 
 Get all the distinct session IDs (can be useful to make the query above
 
