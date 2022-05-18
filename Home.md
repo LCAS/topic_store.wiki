@@ -4,6 +4,14 @@ Welcome to the topic_store wiki!
 
 Here we are looking at the usecase of extracting data from the LAR mongodb server, on the FirstFleet database (called `ff_rasberry`), focusing on the `topic_store`-generated `2021_riseholme_framos_cameras` collection. See [[Example 2021 FirstFleet Document]] for an example of the document structure.
 
+## Installation of `topic_store`
+
+On supported platforms (like ROS melodic), `topic_store` is available from the [L-CAS ROS distribution](https://github.com/LCAS/rosdistro/wiki), e.g. simply running `apt install ros-melodic-topic-store` should work. As there are some problems potentially with older shipped version of `pymongo` that is underpinning `topic_store`, you are advised to run `pip install -U pymongo --user` as well.
+
+On other platforms, install topic_store from source. 
+
+Also note, that the `convert.py` script used below requires a `roscore` running, even if it doesn't really use it.
+
 ## Setting the scene
 
 setup some environment variables first we use in the examples:
