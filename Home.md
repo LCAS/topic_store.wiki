@@ -46,10 +46,16 @@ rosrun topic_store convert.py -i "mongodb://$MONGOUSER:$MONGOPASS@files.lar.linc
 
 
 
-## interact with the mongodb server using mongoshell
+# interact with the mongodb server using mongoshell
 
 Get all the distinct session IDs (can be useful to make the query above
 
-```
+```bash
 echo "db.getCollection('$COLLECTION').distinct('_ts_meta.session')"| mongo --ssl --sslAllowInvalidCertificates "mongodb://$MONGOUSER:$MONGOPASS@files.lar.lincoln.ac.uk:8098/$MONGODB?authSource=$MONGODB"
+```
+
+Simiarly, we could get all nodes the robot has ever been at:
+
+```bash
+echo "db.getCollection('$COLLECTION').distinct('robot.current_node.data')"| mongo --ssl --sslAllowInvalidCertificates "mongodb://$MONGOUSER:$MONGOPASS@files.lar.lincoln.ac.uk:8098/$MONGODB?authSource=$MONGODB"
 ```
