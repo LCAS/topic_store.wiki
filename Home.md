@@ -45,7 +45,7 @@ One can also add a _projection_ (`-p`), i.e., select which fields should be extr
 rosrun topic_store convert.py -i "mongodb://$MONGOUSER:$MONGOPASS@files.lar.lincoln.ac.uk:8098/?authSource=$MONGODB&tls=true&tlsInsecure=true" \
     -c$COLLECTION -q '{"_ts_meta.session":"ObjectId(616800e44e5e826889b3f5dd)"}' \
     -p '{"robot.laser": 1}' \
-    -o session_616800e44e5e826889b3f5dd.bag
+    -o session_616800e44e5e826889b3f5dd_laser_only.bag
 ```
 
 ## query by date/time (epoch) range
@@ -60,7 +60,7 @@ So, now we query all documents in that range as follows (has to be greater than 
 ```bash
 rosrun topic_store convert.py -i "mongodb://$MONGOUSER:$MONGOPASS@files.lar.lincoln.ac.uk:8098/?authSource=$MONGODB&tls=true&tlsInsecure=true" \
      -c$COLLECTION -q '{"_ts_meta.sys_time": {"$gt": 1627776000, "$lt": 1628380800}}' \
-     -p '{"robot": 1}'     -o laser.bag
+     -p '{"robot": 1}'     -o robot.bag
 ```
 
 
