@@ -62,6 +62,12 @@ Simiarly, we could get all nodes the robot has ever been at:
 echo "db.getCollection('$COLLECTION').distinct('robot.current_node.data')"| mongo --ssl --sslAllowInvalidCertificates "mongodb://$MONGOUSER:$MONGOPASS@files.lar.lincoln.ac.uk:8098/$MONGODB?authSource=$MONGODB"
 ```
 
+And here is another one, that queries all epoch timestamps for which a recording exists:
+```bash
+echo "db.getCollection('$COLLECTION').distinct('_ts_meta.sys_time')"| mongo --ssl --sslAllowInvalidCertificates "mongodb://$MONGOUSER:$MONGOPASS@files.lar.lincoln.ac.uk:8098/$MONGODB?authSource=$MONGODB"
+```
+
+(convert epoch timestamps into human readable format at e.g. https://www.epochconverter.com/)
 
 # Notes
 
