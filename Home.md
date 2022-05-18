@@ -10,7 +10,9 @@ On supported platforms (like ROS melodic), `topic_store` is available from the [
 
 On other platforms, install topic_store from source. 
 
-Also note, that the `convert.py` script used below requires a `roscore` running, even if it doesn't really use it.
+Make sure to read https://github.com/LCAS/topic_store#installation for further details
+
+Also note, that the `convert.py` script used below requires a `roscore` running when generating ros bags, even if it doesn't really use it.
 
 ## Setting the scene
 
