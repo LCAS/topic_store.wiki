@@ -55,10 +55,12 @@ To extract data only from a specific date/time range, convert the start and end 
 * 1/8/2021: epoch `1627776000`
 * 8/8/2021: epoch `1628380800`
 
-So, now we query all documents in that range as follows (has to be greater than (`$gt`) start epoch and less than (`$lt`) end epoch:
+So, now we query all documents in that range as follows (has to be greater than (`$gt`) start epoch and less than (`$lt`) end epoch. Here, we use projection again, but this time extracting all "robot" data as an example.
 
 ```bash
-rosrun topic_store convert.py -i "mongodb://$MONGOUSER:$MONGOPASS@files.lar.lincoln.ac.uk:8098/?authSource=$MONGODB&tls=true&tlsInsecure=true"     -c$COLLECTION -q '{"_ts_meta.sys_time": {"$gt": 1627776000, "$lt": 1628380800}}'     -p '{"robot.laser": 1}'     -o laser.bag
+rosrun topic_store convert.py -i "mongodb://$MONGOUSER:$MONGOPASS@files.lar.lincoln.ac.uk:8098/?authSource=$MONGODB&tls=true&tlsInsecure=true" \
+     -c$COLLECTION -q '{"_ts_meta.sys_time": {"$gt": 1627776000, "$lt": 1628380800}}' \
+     -p '{"robot": 1}'     -o laser.bag
 ```
 
 
