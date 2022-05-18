@@ -73,6 +73,17 @@ rosrun topic_store convert.py -i "mongodb://$MONGOUSER:$MONGOPASS@files.lar.linc
      -p '{"robot": 1}'     -o robot.bag
 ```
 
+# export mongodb to local topic_store
+
+Rather than into a rosbag, you can also export form the DB server to a local topic store that can then be access with `topic_store` methods. Simply replace the `.bag` in the output (`-o`) filenames above with `.topic_store`.
+
+Note that subsequently you can still convert a `.topic_store` file into a rosbag like this:
+
+```bash
+rosrun topic_store convert.py -i robot.topic_store -o robot.bag
+```
+
+
 
 # interact with the mongodb server using mongoshell (e.g. to get distinct values)
 
