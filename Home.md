@@ -2,8 +2,9 @@ Welcome to the topic_store wiki!
 
 # Using convert.py to extract rosbags
 
+Here we are looking at the usecase of extracting data from the LAR mongodb server, on the FirstFleet database (called `ff_rasberry`), focusing on the `topic_store`-generated `2021_riseholme_framos_cameras` collection. See [[Example 2021 FirstFleet Document]] for an example of the document structure.
 
-## From the LAR database
+## Setting the scene
 
 setup some environment variables first we use in the examples:
 
@@ -21,7 +22,6 @@ COLLECTION=2021_riseholme_framos_cameras
 
 ```
 
-Now some examples 
 
 ## extract ROS bag of a session
 
@@ -46,7 +46,7 @@ rosrun topic_store convert.py -i "mongodb://$MONGOUSER:$MONGOPASS@files.lar.linc
 
 
 
-# interact with the mongodb server using mongoshell
+## interact with the mongodb server using mongoshell (e.g. to get distinct values)
 
 Get all the distinct session IDs (can be useful to make the query above
 
@@ -59,3 +59,8 @@ Simiarly, we could get all nodes the robot has ever been at:
 ```bash
 echo "db.getCollection('$COLLECTION').distinct('robot.current_node.data')"| mongo --ssl --sslAllowInvalidCertificates "mongodb://$MONGOUSER:$MONGOPASS@files.lar.lincoln.ac.uk:8098/$MONGODB?authSource=$MONGODB"
 ```
+
+
+# Notes
+
+One should really only ever use queries (`-q` in `topic_store`), or `distinct` or `find` in the `mongo` shell when there is in index available on the exact field queried. Otherwise, it took take hours for a query to succeed.
